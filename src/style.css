@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mist: #eeebf6;
+  --color-lilac: #c7bfe6;
+  --color-violet: #2f2851;
+  --color-sage: #a9b9a0;
+  --color-peach: #f1d9c9;
+  --font-sans: "Commissioner", system-ui, sans-serif;
+}

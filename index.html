@@ -94,6 +94,27 @@
       </div>
     </section>
 
+    <!-- Breathing -->
+    <section class="mx-auto max-w-[1400px] px-5 py-20 md:py-32 lg:px-8" aria-labelledby="breath-title">
+      <div class="grid items-center gap-12 md:grid-cols-2">
+        <div>
+          <h2 id="breath-title" data-split class="text-[clamp(2.2rem,5vw,4rem)] leading-[1.02]">Хвилина для себе прямо зараз</h2>
+          <p class="mt-4 max-w-md leading-relaxed text-violet/70">Дихання 4-4-6 сповільнює серцебиття і допомагає повернутися в тіло. Три цикли займають 42 секунди. Дихайте разом з колом.</p>
+          <button id="breath-btn" class="mt-8 rounded-full bg-violet px-7 py-3.5 text-white">Почати вправу</button>
+        </div>
+        <div class="grid place-items-center">
+          <div class="relative grid size-72 place-items-center sm:size-80">
+            <svg viewBox="0 0 100 100" class="absolute inset-0 -rotate-90" aria-hidden="true">
+              <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="1"/>
+              <circle id="breath-arc" cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="1.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round"/>
+            </svg>
+            <div class="breath-ring absolute inset-6 rounded-full bg-gradient-to-br from-lilac via-peach to-sage" data-phase="out"></div>
+            <p id="breath-label" class="relative text-2xl" aria-live="polite">Готові?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 </body>
 </html>

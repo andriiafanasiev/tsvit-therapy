@@ -1,36 +1,41 @@
-# Tsvit · psychotherapy center website
+# Tsvit
 
-Two-page website for a fictional psychotherapy center in Lviv. Built mobile first as a portfolio piece for small-business sites.
+One-page website concept for a psychotherapy practice in Lviv. Ukrainian copy, built mobile first.
 
 **Live:** https://andriiafanasiev.github.io/tsvit-therapy/
 
-## Pages
+## How it is built
 
-- **Home** (`index.html`): hero, therapist matcher, breathing exercise, how therapy works, team preview, prices, FAQ, booking
-- **Therapists** (`team.html`): filterable list with profile dialogs and deep links (`team.html#olena`)
+The page follows the [taste-skill](https://github.com/leonxlnx/taste-skill) design system (MIT): every section is exactly one or two screens tall, every block sits on one 12-column grid with equal edges, and motion is limited to three layers:
 
-## Highlights
+1. the hero enters once on load,
+2. one scroll moment: pinned-chapters (the first steps hold on screen while each step opens),
+3. hover and press feedback on every link, button and linked photo.
 
-- Therapist matcher: pick the topics that bother you and see who works with them, then book with the therapist pre-selected
-- Guided 4-4-6 breathing exercise with a progress ring
-- Hero frame that opens to full bleed while scrolling, stacked sticky cards for the process
-- Filters by approach, format and topic, profile in a native `<dialog>` (bottom sheet on phones)
-- Animated accordion FAQ, crisis line block next to the booking form
-- Smooth scrolling (Lenis), heading reveals and scroll-scrubbed text (GSAP + SplitText), `prefers-reduced-motion` respected
+Nothing fades in on scroll, there is no smooth-scroll library and no parallax. With reduced motion the page is static.
+
+Sections: a framed photo hero, a hover list of requests that swaps the room photo, the first-session steps, an open FAQ with crisis lines, a booking form.
 
 ## Stack
 
-Vite (multi-page), Tailwind CSS v4, GSAP, Lenis, vanilla JS modules. Font: Commissioner. Photos: Unsplash.
+Plain HTML and CSS with the kit's own scripts, no build step. The files in `assets/` are the taste-skill kit, copied unchanged; `page.css` holds the few rules specific to this page. Type: Onest from Google Fonts. Photos: Unsplash.
+
+```
+index.html     the page
+page.css       page-specific rules
+assets/        taste-skill kit (system, motion, layout, moments)
+favicon.svg
+```
 
 ## Run locally
 
 ```bash
-npm install
-npm run dev
+python3 -m http.server 8000
+# open http://localhost:8000
 ```
 
-`npm run build` outputs a static site to `dist/`. Every push to `main` deploys to GitHub Pages via `.github/workflows/deploy.yml`.
+Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
 ## Notes
 
-The center, therapists and prices are made up. The crisis line number (Lifeline Ukraine, 7333) is real. Forms do not send data anywhere. Content is in Ukrainian.
+This is a concept: prices and opening hours are placeholders marked with `data-assumed` in the markup, the booking form sends to a `.example` address, and the photographs stand in for the client's own.

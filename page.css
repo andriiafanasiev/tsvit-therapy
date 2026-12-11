@@ -1,0 +1,8 @@
+/* page CSS: only what the kit leaves to the page */
+.credits > summary::after { content: "Джерела"; }
+.book__where { margin: 0; }
+@media (min-width: 1024px) { .book__photo { aspect-ratio: 1 / 1; } }
+@media (max-width: 1023px) { .book__photo { aspect-ratio: 4 / 3; margin-top: var(--s-6); } }
+@media (max-width: 359px) { #topics .frame--fill { aspect-ratio: 4 / 3; height: auto; min-height: 0; flex: none; } }
+@media (max-width: 639px) { #topics .rows > li > p { display: none; } }
+@media (min-width: 640px) { #steps { --h: 2; } }

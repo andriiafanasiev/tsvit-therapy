@@ -16,6 +16,8 @@ Nothing fades in on scroll, there is no smooth-scroll library and no parallax. W
 
 Sections: a framed photo hero, a hover list of requests that swaps the room photo, the first-session steps, an open FAQ with crisis lines, a booking form.
 
+The crisis lines in the FAQ and footer (112 and Lifeline Ukraine 7333) are real public services and stay on any version of the site.
+
 ## Stack
 
 Plain HTML and CSS with the kit's own scripts, no build step. The files in `assets/` are the taste-skill kit, copied unchanged; `page.css` holds the few rules specific to this page. Type: Onest from Google Fonts. Photos: Unsplash.

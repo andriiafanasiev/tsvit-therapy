@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mist: #eef1ec;
+  --color-forest: #1f2b24;
+  --color-sage: #a9bba1;
+  --color-clay: #e3a98c;
+  --color-moss: #3e5444;
+  --font-sans: "Commissioner", system-ui, sans-serif;
+}
+
+@import "./lib/base.css";
+
+:root { --focus: var(--color-moss); }
+
+@layer components {
+  .btn { @apply inline-flex items-center gap-2 rounded-full px-7 py-4 text-[15px] font-medium transition-[background-color,color,box-shadow] duration-300; }
+  .btn-forest { @apply bg-forest text-mist hover:bg-moss; }
+  .btn-white { @apply bg-white text-forest hover:bg-forest hover:text-mist; }
+  .btn-clay { @apply bg-clay text-forest hover:bg-mist; }
+  .pill-link { @apply rounded-full px-4 py-2 transition-colors hover:bg-forest/8; }
+  .lang { @apply inline-flex rounded-full border border-current/20 p-1 text-xs font-semibold; }
+  .lang button { @apply rounded-full px-3 py-1.5 opacity-60 transition; }
+  .lang button[aria-pressed="true"] { @apply bg-clay text-forest opacity-100; }
+  .kicker { @apply inline-flex rounded-full border border-current/25 px-4 py-1.5 text-sm; }
+  .link { @apply underline decoration-current/30 underline-offset-4 transition hover:decoration-current; }
+  .field { @apply w-full rounded-[16px] border border-mist/15 bg-mist/5 px-4 py-3.5 text-mist outline-none transition focus:border-clay; }
+  select.field option { color: #1f2b24; }
+  .chip { @apply rounded-full border border-mist/25 px-4 py-2.5 text-sm transition hover:border-mist; }
+  .chip[aria-pressed="true"] { @apply border-clay bg-clay text-forest; }
+  .price-card { @apply rounded-[36px] bg-white p-8; }
+  .faq-item { @apply border-b border-forest/15; }
+  .faq-item button { @apply flex w-full items-center justify-between gap-6 py-6 text-left text-xl font-medium; }
+  .faq-item .acc-icon { @apply grid size-9 shrink-0 place-items-center rounded-full bg-white text-xl font-light; }
+}
+
+.header-bar { background: transparent; }
+[data-header].is-scrolled .header-bar { background: rgb(255 255 255 / 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 40px -20px rgb(31 43 36 / .3); }
+@media (max-width: 1399px) { [data-header] .header-bar { margin-inline: 12px; } }
+
+.blob { animation: drift 12s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(-30px, 30px) scale(1.1); } }
+.float-card { animation: float 6s ease-in-out infinite; }
+.float-card + .float-card { animation-delay: -3s; }
+@keyframes float { 50% { transform: translateY(-8px); } }
+
+.topic { @apply flex min-h-[220px] flex-col justify-between rounded-[32px] bg-white p-7 transition-colors duration-500; }
+.topic .t-icon { @apply grid size-14 place-items-center rounded-full bg-mist transition-colors duration-500; }
+.topic:hover { @apply bg-forest text-mist; }
+.topic:hover .t-icon { @apply bg-clay text-forest; }
+.topic:hover p { @apply text-mist/70; }
+
+.therapist { @apply flex flex-col rounded-[32px] bg-white p-3; }
+.therapist .t-photo { @apply overflow-hidden rounded-[24px]; }
+.therapist .t-photo img { @apply aspect-[4/3] w-full object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(.2,.7,.1,1)]; }
+.therapist:hover .t-photo img { @apply scale-[1.04]; }
+.tag { @apply rounded-full bg-mist px-3 py-1 text-xs; }
+
+.match-card { @apply flex items-center gap-4 rounded-[24px] bg-mist/8 p-3 pr-5; }
+
+.step { @apply grid grid-cols-[56px_1fr] gap-4 border-t border-forest/12 pt-6; }
+.step-n { @apply grid size-12 place-items-center rounded-full bg-clay/40 text-sm font-medium; }
+
+[data-breath-circle].is-in { transform: scale(2.3); }
+
+.hero-in { opacity: 1; }
+.js:not(.reduced) .hero-in { opacity: 0; transform: translateY(24px); }
